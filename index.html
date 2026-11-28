@@ -432,23 +432,15 @@ footer{ padding:44px 0; }
       <div class="project">
         <div class="num">01</div>
         <div>
-          <h4>AI-Powered Custom Search Engine</h4>
-          <p>An AI-assisted search application built around the Google Custom Search API, enhanced with NLP-based query processing and search assistance.</p>
-          <div class="tech-list"><span>NLP</span><span>TF-IDF</span><span>FastText</span><span>Google Custom Search API</span><span>Image Search</span><span>Query Suggestions</span></div>
-        </div>
-      </div>
-      <div class="project">
-        <div class="num">02</div>
-        <div>
           <h4>RAG-Based Intelligent Document Question Answering System</h4>
-          <p>A Retrieval-Augmented Generation (RAG) project that processes user-provided PDF documents and prepares them for semantic search and LLM-based question answering. The ingestion pipeline extracts text with PyPDF, cleans it, splits it into overlapping chunks, generates embeddings, and stores them in a persistent ChromaDB vector database.</p>
+          <p>A local Retrieval-Augmented Generation (RAG) application that answers questions from PDF documents. The pipeline extracts text with PyPDF, cleans it, splits it into overlapping chunks, generates embeddings, stores them in a persistent ChromaDB vector database, and generates context-based answers with Ollama and Llama 3.2.</p>
           <div class="proj-facts">
             <div><b>600 / 100</b><span>chunk size / overlap (characters)</span></div>
             <div><b>384-dim</b><span>all-MiniLM-L6-v2 embeddings</span></div>
-            <div><b>Cosine</b><span>distance in ChromaDB</span></div>
+            <div><b>183.95 s</b><span>median run, 801-page PDF (3,034 chunks)</span></div>
           </div>
-          <p class="proj-status">Status: document ingestion and vector storage implemented. Retrieval testing and LLM answer generation are the next stages.</p>
-          <div class="tech-list"><span>Python</span><span>RAG</span><span>LLMs</span><span>PyPDF</span><span>Sentence Transformers</span><span>ChromaDB</span><span>Semantic Search</span></div>
+          <p class="proj-status">Status: end-to-end local pipeline implemented, from ingestion and retrieval to answer generation. Tested across five runs on an 801-page PDF; the timings are observed runs, not a controlled benchmark, and ChromaDB indexing was identified as the main bottleneck.</p>
+          <div class="tech-list"><span>Python</span><span>RAG</span><span>LLMs</span><span>PyPDF</span><span>Sentence Transformers</span><span>ChromaDB</span><span>Ollama</span><span>Llama 3.2</span><span>Semantic Search</span></div>
           <div class="proj-links">
             <a href="https://github.com/3161-harshit/RAG-Based-Intelligent-Document-Question-Answering-System" target="_blank" rel="noopener">GitHub Repository →</a>
             <a href="https://lnkd.in/p/g4T8bPCH" target="_blank" rel="noopener">LinkedIn Post →</a>
@@ -456,22 +448,51 @@ footer{ padding:44px 0; }
           </div>
         </div>
       </div>
+<div class="project">
+        <div class="num">02</div>
+        <div>
+          <h4>AI-Powered Custom Search Engine</h4>
+          <p>A Streamlit search application built on the Google Custom Search API, with web and image search, pagination, SafeSearch and date-range filters, result highlighting, response caching, and search-history management. FastText sentence vectors and cosine similarity power related-query suggestions from past searches.</p>
+          <div class="tech-list"><span>Python</span><span>Streamlit</span><span>FastText</span><span>Google Custom Search API</span><span>Image Search</span><span>Query Suggestions</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/3161-harshit/Search_engine" target="_blank" rel="noopener">GitHub Repository →</a>
+          </div>
+        </div>
+      </div>
       <div class="project">
         <div class="num">03</div>
         <div>
-          <h4>AI Chatbot</h4>
-          <p>An AI-powered conversational application integrating an LLM API to process user queries and generate natural-language responses.</p>
-          <div class="tech-list"><span>LLM API</span><span>NLP</span><span>Conversational AI</span><span>Context-Aware Responses</span></div>
+          <h4>Phishing URL Detection</h4>
+          <p>A machine learning system that classifies URLs as phishing or legitimate using 30 engineered URL and website features such as URL length, HTTPS, redirects, domain age and anchor links. Several classifiers were compared, and the trained model is served through a Flask interface.</p>
+          <div class="proj-facts">
+            <div><b>30</b><span>engineered features</span></div>
+            <div><b>97.4%</b><span>accuracy, Gradient Boosting (repo-reported)</span></div>
+            <div><b>97.7%</b><span>F1-score, Gradient Boosting (repo-reported)</span></div>
+          </div>
+          <div class="tech-list"><span>Python</span><span>Scikit-learn</span><span>XGBoost</span><span>Gradient Boosting</span><span>CatBoost</span><span>Flask</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/3161-harshit/Phishing-URL-Detection" target="_blank" rel="noopener">GitHub Repository →</a>
+          </div>
         </div>
       </div>
       <div class="project">
         <div class="num">04</div>
         <div>
-          <h4>Movie Recommendation System</h4>
-          <p>A content-based movie recommendation system using feature extraction and similarity-based techniques to recommend movies based on user preferences.</p>
-          <div class="tech-list"><span>Python</span><span>TF-IDF</span><span>Bag-of-Words</span><span>Recommendation Systems</span><span>Similarity Analysis</span></div>
+          <h4>AI-Powered Customer Support Intelligence System</h4>
+          <p>An experimental machine learning project that predicts Customer Satisfaction (CSAT) scores from 85,907 customer support records. It covers data cleaning, exploratory analysis, feature engineering with a missing-value indicator, and Logistic Regression experiments evaluated with Macro F1 and balanced accuracy on a heavily imbalanced dataset.</p>
+          <div class="proj-facts">
+            <div><b>85,907</b><span>support records, 5 CSAT classes</span></div>
+            <div><b>0.20</b><span>Macro F1 vs 0.16 majority baseline</span></div>
+            <div><b>3</b><span>models compared</span></div>
+          </div>
+          <p class="proj-status">Status: in progress. Experiments and evaluation are done; the repository documents data-leakage and missing-data limitations. The API, dashboard and RAG features are planned, not yet built.</p>
+          <div class="tech-list"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>TF-IDF</span><span>Logistic Regression</span><span>Feature Engineering</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/3161-harshit/AI-Powered-Customer-Support-Intelligence-System" target="_blank" rel="noopener">GitHub Repository →</a>
+          </div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
